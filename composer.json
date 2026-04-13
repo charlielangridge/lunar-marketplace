@@ -11,6 +11,9 @@
         "illuminate/http": "^12.0",
         "illuminate/support": "^12.0"
     },
+    "suggest": {
+        "filament/filament": "Required to use LunarMarketplacePlugin for conditional admin nav items."
+    },
     "require-dev": {
         "laravel/pint": "^1.27",
         "orchestra/testbench": "^10.0",
