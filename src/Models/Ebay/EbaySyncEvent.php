@@ -1,0 +1,39 @@
+<?php
+
+namespace Charlielangridge\LunarMarketplace\Models\Ebay;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class EbaySyncEvent extends Model
+{
+    protected $fillable = [
+        'channel_account_id',
+        'listing_id',
+        'event_type',
+        'status',
+        'request_payload',
+        'response_payload',
+        'error_message',
+        'processed_at',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'request_payload' => 'array',
+            'response_payload' => 'array',
+            'processed_at' => 'datetime',
+        ];
+    }
+
+    public function channelAccount(): BelongsTo
+    {
+        return $this->belongsTo(EbayChannelAccount::class, 'channel_account_id');
+    }
+
+    public function listing(): BelongsTo
+    {
+        return $this->belongsTo(EbayListing::class, 'listing_id');
+    }
+}
