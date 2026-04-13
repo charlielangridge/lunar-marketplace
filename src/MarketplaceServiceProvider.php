@@ -56,5 +56,9 @@ class MarketplaceServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
+
+        $this->publishes([
+            __DIR__.'/../config/lunar-marketplace.php' => config_path('lunar-marketplace.php'),
+        ], 'lunar-marketplace-config');
     }
 }
