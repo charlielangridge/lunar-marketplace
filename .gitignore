@@ -3,3 +3,4 @@
 /.vscode
 /.phpunit.cache
 /composer.lock
+/.claude/
